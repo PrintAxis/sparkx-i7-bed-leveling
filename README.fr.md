@@ -1,6 +1,6 @@
 # Creality SparkX i7 : régler le plateau à la main
 
-[English version](README.md) · [Version web](https://printaxis.github.io/sparkx-i7-bed-leveling/fr.html) · [Voir la vidéo (1 min)](docs/video/bed-leveling-fr.mp4)
+[English version](README.md) · [Version web](https://printaxis.github.io/sparkx-i7-bed-leveling/fr.html) · [Vérifier mon mesh](https://printaxis.github.io/sparkx-i7-bed-leveling/fr.html#calc) · [Voir la vidéo (1 min)](docs/video/bed-leveling-fr.mp4)
 
 [![Voir la vidéo (1 min)](docs/img/cover-fr.jpg)](docs/video/bed-leveling-fr.mp4)
 
@@ -98,9 +98,60 @@ Ces repères viennent de la communauté, pas de Creality. Les valeurs sur les im
 
 ![Mesh après](docs/img/mesh-after-fr.jpg)
 
+## Vérifiez votre mesh
+
+Entrez vos valeurs : la page vous dit quel coin régler, et de combien. Rien ne quitte votre navigateur.
+
+[Vérifier mon mesh](https://printaxis.github.io/sparkx-i7-bed-leveling/fr.html#calc)
+
+## Des macros pour Fluidd
+
+Ces macros amènent la buse à chaque coin à votre place : un bouton par coin, un autre pour descendre la buse. Elles refusent de démarrer si la buse est chaude ou si une impression est en cours.
+
+> [!NOTE]
+> Testées dans une simulation de Klipper, pas encore sur une vraie i7. Surveillez bien le premier essai, l’arrêt d’urgence à portée.
+
+[Télécharger bed_corners.cfg](docs/bed_corners.cfg)
+
+1. Dans Fluidd, envoyez le fichier à côté de `printer.cfg`.
+2. Ajoutez `[include bed_corners.cfg]` vers le haut de `printer.cfg`, puis enregistrez et redémarrez.
+3. Lancez `BED_START`, puis pour chaque coin : sa macro, desserrez la vis, `BED_SET`, resserrez la vis. Terminez par `BED_END`.
+
+## Questions
+
+**Quel écart est normal ?**
+
+Entre le point le plus haut et le plus bas, 0,2 à 0,3 mm est très bien, et jusqu’à 0,4 mm reste correct. Ces repères viennent de la communauté, pas de Creality.
+
+**L’auto-leveling ne suffit pas ?**
+
+Il suit la forme du plateau pendant l’impression, mais le plateau reste penché. Si un coin est loin des autres, mieux vaut d’abord corriger l’inclinaison.
+
+**Mes coins sont bons mais l’écart reste élevé. Pourquoi ?**
+
+Le plateau est sans doute voilé plutôt que penché. Les vis ne déplacent que les coins : elles ne peuvent pas aplatir une bosse au milieu.
+
+**À quelle fréquence le faire ?**
+
+Contrôlez le mesh de temps en temps, avant une grosse impression et après avoir déplacé l’imprimante. Ne touchez aux vis que si l’écart a augmenté.
+
+**Mon plateau est plat mais ça n’accroche toujours pas.**
+
+Cherchez ailleurs : une plaque grasse, le Z offset, ou la température du plateau pour votre filament.
+
+**Ça marche sur d’autres imprimantes Creality ?**
+
+Ce guide ne concerne que la SparkX i7. Les autres modèles ont un plateau différent.
+
+**Et la garantie ?**
+
+Je ne sais pas ce qu’en dirait Creality. Si votre imprimante est encore sous garantie, demandez-leur d’abord.
+
 ## Vous avez essayé ?
 
 Postez votre mesh avant et après dans les issues. Si votre machine réagit autrement, dites-le-moi, je mettrai le guide à jour.
+
+[Partager mon résultat](https://github.com/PrintAxis/sparkx-i7-bed-leveling/issues/new?template=mesh-result.yml)
 
 ## Crédits
 
