@@ -1,10 +1,10 @@
 # Creality SparkX i7: manual bed leveling
 
-[Version française](README.fr.md) · [Web version](https://printaxis.github.io/sparkx-i7-bed-leveling/) · [Check my mesh](https://printaxis.github.io/sparkx-i7-bed-leveling/#calc) · [Watch the video (1 min)](docs/video/bed-leveling-en.mp4)
+[Version française](README.fr.md) · [Web version](https://printaxis.github.io/sparkx-i7-bed-leveling/) · [Check my mesh](https://printaxis.github.io/sparkx-i7-bed-leveling/#calc) · [Watch the video (30 s)](docs/video/bed-leveling-en.mp4)
 
-[![Watch the video (1 min)](docs/img/cover-en.jpg)](docs/video/bed-leveling-en.mp4)
+[![Watch the video (30 s)](docs/img/cover-en.jpg)](docs/video/bed-leveling-en.mp4)
 
-The SparkX i7 has 4 screws on the sides of the bed, with springs. They let you set the height of each corner by hand. I couldn’t find any official Creality documentation about it, so here’s a guide.
+The SparkX i7 has 4 screws on the sides of the bed, with springs. They hold each corner of the bed at its height, and you can change it by hand. I couldn’t find any official Creality documentation about it, so here’s a guide.
 
 ## Is this for you?
 
@@ -16,7 +16,7 @@ Auto-leveling makes up for some of it in software, but it doesn’t straighten t
 
 ## A real result
 
-My own SparkX i7, measured in Fluidd before and after adjusting the screws. The gap between the highest and lowest point is almost three times smaller. The front left corner is still a little low: another round would help.
+My own SparkX i7, measured in Fluidd before and after adjusting the screws, with paper first and then a 0.10 mm gauge. The gap between the highest and lowest point is almost three times smaller. The front left corner is still a little low: another round would help.
 
 | Before: 1.15 mm | After: 0.42 mm |
 |---|---|
@@ -30,9 +30,9 @@ My own SparkX i7, measured in Fluidd before and after adjusting the screws. The 
 
 ## How it works
 
-When the screw is tight, the corner is locked. When you loosen it, the spring pushes the corner up. So you loosen it, let the nozzle set the height, and tighten it back. It’s the same whether the corner is too low or too high.
+When the screw is tight, the corner is held in place. Loosen it and the corner doesn’t move by itself: you raise or lower it by hand. The nozzle, 0.10 mm above the bed, tells you when it’s at the right height. Then you tighten the screw.
 
-![Animation: loosen, nozzle to Z0, tighten](docs/img/how-it-works-en.gif)
+![Animation: loosen, raise the corner until the gauge rubs, tighten](docs/img/how-it-works-en.gif)
 
 ## Before you start
 
@@ -40,14 +40,14 @@ When the screw is tight, the corner is locked. When you loosen it, the spring pu
 > This is not an official Creality procedure. You do it at your own risk.
 
 - Loosen **one screw at a time**, never all 4.
-- Loosen the screw **before** lowering the nozzle, or it can hit a corner that sits too high.
+- Loosen the screw and push the corner down a little **before** lowering the nozzle, or it can hit a corner that sits too high.
+- Keep your hands away from the bed while the nozzle is moving.
 - Clean, cold nozzle and an empty, clean bed.
 - Keep the emergency stop within reach. If anything feels forced, stop, raise the nozzle and check.
-- If a corner **doesn’t** move up when you loosen its screw, don’t go further: your machine may be built differently. Open an issue and tell me.
 
 ## Step by step
 
-You need a tool that fits the screws and access to Fluidd at `http://YOUR_PRINTER_IP:4408`.
+You need the wrench that comes in the box with the i7, a sheet of paper, a 0.10 mm feeler gauge if you have one, and access to Fluidd at `http://YOUR_PRINTER_IP:4408`.
 
 1. In Fluidd, run **Home All** then **Calibrate**. Keep a screenshot of the mesh to compare later.
 
@@ -65,21 +65,23 @@ You need a tool that fits the screws and access to Fluidd at `http://YOUR_PRINTE
    G1 X30 Y30 F6000
    ```
 
-4. Loosen the screw of that corner, just enough to free it.
+4. Loosen the screw of that corner. Push the corner down a little by hand, then take your hand away.
 
-5. Slowly lower the nozzle. It sets the corner to the right height.
+5. Lower the nozzle to 0.10 mm.
 
    ```gcode
-   G1 Z0 F120
+   G1 Z0.1 F120
    ```
 
-6. Tighten the screw without forcing it, then raise the nozzle **before moving**.
+6. Slide the sheet of paper under the nozzle and raise the corner by hand until the paper rubs lightly. Then do it again with the 0.10 mm gauge: it’s more precise.
+
+7. Hold the corner, tighten the screw without forcing it, and check that the gauge still rubs. Then raise the nozzle **before moving**.
 
    ```gcode
    G1 Z10 F600
    ```
 
-7. Do steps 3 to 6 again for the other corners, crosswise.
+8. Do steps 3 to 7 again for the other corners, crosswise.
 
    | Order | Corner | Command |
    |---|---|---|
@@ -90,7 +92,7 @@ You need a tool that fits the screws and access to Fluidd at `http://YOUR_PRINTE
 
    ![Order of the corners](docs/img/order-en.jpg)
 
-8. Run **Home All** then **Calibrate** again and compare. A second round often helps, because the corners affect each other.
+9. Run **Home All** then **Calibrate** again and compare. A second round often helps, because the corners affect each other.
 
 ## Reading the mesh
 
@@ -117,19 +119,23 @@ Enter your values and see which corner to adjust, and by how much. Nothing leave
 These macros move the nozzle to each corner for you: one button per corner, one to lower the nozzle. They refuse to run if the nozzle is hot or a print is running.
 
 > [!NOTE]
-> Tested in a Klipper simulation, not yet on a real i7. Watch the first run closely, with the emergency stop within reach.
+> Tested on my i7. Since then, the nozzle stops at 0.10 mm instead of 0, to leave room for the gauge. Keep the emergency stop within reach on the first run.
 
 [Download bed_corners.cfg](docs/bed_corners.cfg)
 
 1. Upload the file next to `printer.cfg` in Fluidd.
 2. Add `[include bed_corners.cfg]` near the top of `printer.cfg`, then save and restart.
-3. Run `BED_START`, then for each corner: its macro, loosen the screw, `BED_SET`, tighten the screw. Finish with `BED_END`.
+3. Run `BED_START`, then for each corner: its macro, loosen the screw and push the corner down a little, `BED_SET`, raise the corner until the gauge rubs, tighten. Finish with `BED_END`.
 
 ## Questions
 
 **How much difference is normal?**
 
 Between the highest and lowest point, 0.2 to 0.3 mm is really good and up to 0.4 mm is fine. These targets come from the community, not from Creality.
+
+**Do I need a feeler gauge?**
+
+No, a sheet of paper is enough to start. A 0.10 mm gauge is more precise for the final adjustment.
 
 **Isn’t auto-leveling enough?**
 
