@@ -1,0 +1,42 @@
+name: Mesh before / after - Mesh avant / après
+description: Share your result - Partagez votre résultat
+title: "Mesh: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying the guide! English or French, as you like.
+        Merci d'avoir essayé le guide ! En français ou en anglais, comme vous voulez.
+  - type: input
+    id: before
+    attributes:
+      label: Range before (mm) - Écart avant (mm)
+      placeholder: "0.80"
+    validations:
+      required: true
+  - type: input
+    id: after
+    attributes:
+      label: Range after (mm) - Écart après (mm)
+      placeholder: "0.25"
+    validations:
+      required: true
+  - type: dropdown
+    id: spring
+    attributes:
+      label: When you loosen a screw, does the corner move up? - Quand vous desserrez une vis, le coin remonte-t-il ?
+      options:
+        - "Yes - Oui"
+        - "No - Non"
+        - "Not sure - Pas sûr"
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and size used for the screws - Outil et taille utilisés pour les vis
+  - type: textarea
+    id: shots
+    attributes:
+      label: Mesh screenshots and comments - Captures du mesh et remarques
+      description: Drag your images here - Glissez vos images ici
