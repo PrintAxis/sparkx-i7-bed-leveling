@@ -106,8 +106,6 @@ Post your before and after mesh in the issues. If your machine behaves different
 
 Guide made by [PrintAxis](https://printaxis.fr), a 3D printing workshop in Saint-Quentin, France.
 
-Thanks to **ChrisDD96**, who shared a similar method and the mesh targets on the [Creality forum](https://forum.creality.com/t/mesh-bed-and-abl/53650).
-
 ## License
 
 You can reuse the text, images and videos if you credit PrintAxis with a link to this page ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The 3D model in the pictures is simplified. This project is not affiliated with Creality.
