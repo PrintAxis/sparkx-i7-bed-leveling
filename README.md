@@ -14,6 +14,14 @@ The SparkX i7 has 4 screws on the sides of the bed, with springs. They let you s
 
 Auto-leveling makes up for some of it in software, but it doesn’t straighten the bed. The flatter the bed is to start with, the less it has to correct.
 
+## A real result
+
+My own SparkX i7, measured in Fluidd before and after adjusting the screws. The gap between the highest and lowest point is almost three times smaller. The front left corner is still a little low: another round would help.
+
+| Before: 1.15 mm | After: 0.42 mm |
+|---|---|
+| ![Fluidd bed mesh](docs/img/real-before.jpg) | ![Fluidd bed mesh](docs/img/real-after.jpg) |
+
 ## Where the screws are
 
 2 on the left, 2 on the right, on the sides of the bed. One per corner.

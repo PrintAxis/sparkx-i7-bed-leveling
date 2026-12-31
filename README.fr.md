@@ -14,6 +14,14 @@ La SparkX i7 a 4 vis sur les côtés du plateau, avec des ressorts. Elles permet
 
 L’auto-leveling rattrape une partie des défauts par logiciel, mais il ne redresse pas le plateau. Plus il est droit au départ, moins il y a à corriger.
 
+## Un résultat réel
+
+Ma propre SparkX i7, mesurée dans Fluidd avant et après le réglage des vis. L’écart entre le point le plus haut et le plus bas est presque trois fois plus petit. Le coin avant gauche reste un peu bas : un tour de plus aiderait.
+
+| Avant: 1,15 mm | Après: 0,42 mm |
+|---|---|
+| ![Mesh du plateau dans Fluidd](docs/img/real-before.jpg) | ![Mesh du plateau dans Fluidd](docs/img/real-after.jpg) |
+
 ## Où sont les vis
 
 2 à gauche, 2 à droite, sur les côtés du plateau. Une par coin.
