@@ -24,7 +24,7 @@ body:
   - type: dropdown
     id: spring
     attributes:
-      label: When you loosen a screw, does the corner move up? - Quand vous desserrez une vis, le coin remonte-t-il ?
+      label: Does a loosened corner move by itself? - Un coin desserré bouge-t-il tout seul ?
       options:
         - "Not checked - Pas vérifié"
         - "Yes - Oui"
