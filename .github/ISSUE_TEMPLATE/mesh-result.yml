@@ -26,9 +26,9 @@ body:
     attributes:
       label: When you loosen a screw, does the corner move up? - Quand vous desserrez une vis, le coin remonte-t-il ?
       options:
+        - "Not checked - Pas vérifié"
         - "Yes - Oui"
         - "No - Non"
-        - "Not sure - Pas sûr"
     validations:
       required: true
   - type: input
